@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cody's Print Lab 🖨️</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07090d;--panel:#0e1520;--card:#111c2a;
+  --a1:#00e5ff;--a2:#ff6d00;--a3:#39ff14;--a4:#a855f7;
+  --text:#d8eeff;--dim:#3a5a77;
+  --g1:0 0 30px #00e5ff44;--g2:0 0 30px #ff6d0044;--g3:0 0 30px #39ff1444;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;overflow-x:hidden;cursor:none}
+#cur{position:fixed;width:14px;height:14px;border:2px solid var(--a1);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s,background .15s;mix-blend-mode:screen}
+#cur2{position:fixed;width:5px;height:5px;background:var(--a1);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s,top .12s;opacity:.7}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,229,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.025) 1px,transparent 1px);background-size:48px 48px;z-index:0;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.9rem 2.5rem;background:rgba(7,9,13,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,229,255,.1)}
+.logo{font-family:'Orbitron',sans-serif;font-size:1.25rem;font-weight:900;color:var(--a1);text-shadow:0 0 18px var(--a1);letter-spacing:3px}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{color:var(--dim);text-decoration:none;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;transition:color .2s}
+.nav-links a:hover{color:var(--a1)}
+section{position:relative;z-index:1}
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 2rem;overflow:hidden}
+.hero-eye{font-size:.72rem;letter-spacing:5px;text-transform:uppercase;color:var(--a2);margin-bottom:1rem;opacity:0;animation:fu .8s .1s forwards}
+.hero-title{font-family:'Orbitron',sans-serif;font-size:clamp(2.8rem,9vw,6.5rem);font-weight:900;line-height:1;background:linear-gradient(120deg,var(--a1) 0%,var(--a4) 50%,var(--a2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 35px rgba(0,229,255,.3));opacity:0;animation:fu .9s .25s forwards}
+.hero-sub{font-size:1.2rem;color:var(--dim);letter-spacing:2px;margin-top:1rem;opacity:0;animation:fu .9s .4s forwards}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:2.5rem;opacity:0;animation:fu .9s .6s forwards}
+.hb{padding:.4rem 1.1rem;border-radius:999px;border:1.5px solid;font-size:.82rem;font-weight:700;letter-spacing:1px;transition:transform .2s,box-shadow .2s;cursor:default}
+.hb:hover{transform:translateY(-3px) scale(1.06)}
+.hb-c{border-color:var(--a1);color:var(--a1)}.hb-c:hover{box-shadow:var(--g1)}
+.hb-o{border-color:var(--a2);color:var(--a2)}.hb-o:hover{box-shadow:var(--g2)}
+.hb-g{border-color:var(--a3);color:var(--a3)}.hb-g:hover{box-shadow:var(--g3)}
+.hb-p{border-color:var(--a4);color:var(--a4)}.hb-p:hover{box-shadow:0 0 28px #a855f744}
+.scroll-hint{margin-top:4rem;font-size:.68rem;letter-spacing:4px;color:var(--dim);animation:bounce 2.2s infinite}
+.sec-pad{padding:5rem 1.5rem}
+.sec-inner{max-width:1080px;margin:0 auto}
+.sec-label{font-size:.68rem;letter-spacing:5px;text-transform:uppercase;color:var(--a2);margin-bottom:.4rem}
+.sec-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.5rem,3.5vw,2.4rem);font-weight:700;margin-bottom:2.5rem}
+.bambu-card{background:linear-gradient(135deg,#0d1d2e,#091622);border:1px solid var(--a1);border-radius:1.2rem;padding:2.5rem;display:flex;gap:2.5rem;align-items:flex-start;box-shadow:var(--g1);position:relative;overflow:hidden;transition:transform .3s}
+.bambu-card:hover{transform:translateY(-5px)}
+.bambu-card::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(0,229,255,.07),transparent 65%);border-radius:50%;pointer-events:none}
+.bambu-icon{font-size:4rem;flex-shrink:0;animation:floaty 4s ease-in-out infinite}
+.bambu-info h3{font-family:'Orbitron',sans-serif;font-size:1.45rem;color:var(--a1);margin-bottom:.5rem}
+.bambu-info p{color:var(--dim);line-height:1.75;font-size:.98rem}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.4rem}
+.spec{background:rgba(255,255,255,.035);border:1px solid rgba(0,229,255,.13);border-radius:.5rem;padding:.6rem .9rem}
+.spec-l{font-size:.62rem;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+.spec-v{font-weight:700;color:var(--a1);font-size:.95rem}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:1.3rem}
+.fc{background:var(--card);border-radius:1rem;padding:1.8rem;border:1px solid rgba(255,255,255,.06);transition:transform .3s,border-color .3s,box-shadow .3s;cursor:default}
+.fc:hover{transform:translateY(-8px)}
+.fc.c:hover{border-color:var(--a1);box-shadow:var(--g1)}
+.fc.o:hover{border-color:var(--a2);box-shadow:var(--g2)}
+.fc.g:hover{border-color:var(--a3);box-shadow:var(--g3)}
+.fc.p:hover{border-color:var(--a4);box-shadow:0 0 28px #a855f744}
+.fc-emoji{font-size:2rem;margin-bottom:.8rem}
+.fc h3{font-family:'Orbitron',sans-serif;font-size:.95rem;margin-bottom:.45rem}
+.fc p{color:var(--dim);font-size:.92rem;line-height:1.65}
+.fc-tag{display:inline-block;margin-top:.8rem;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;padding:.22rem .6rem;border-radius:999px;font-weight:700}
+.fc.c .fc-tag{background:rgba(0,229,255,.1);color:var(--a1)}
+.fc.o .fc-tag{background:rgba(255,109,0,.1);color:var(--a2)}
+.fc.g .fc-tag{background:rgba(57,255,20,.1);color:var(--a3)}
+.fc.p .fc-tag{background:rgba(168,85,247,.1);color:var(--a4)}
+#quiz-sec{padding:5rem 1.5rem}
+.quiz-wrap{max-width:740px;margin:0 auto}
+.quiz-box{background:var(--panel);border:1px solid var(--a4);border-radius:1.5rem;padding:2.8rem;box-shadow:0 0 50px rgba(168,85,247,.12)}
+.quiz-hd{text-align:center;margin-bottom:1.8rem}
+.quiz-hd h2{font-family:'Orbitron',sans-serif;font-size:1.5rem;color:var(--a4)}
+.quiz-hd p{color:var(--dim);margin-top:.4rem}
+.q-prog{display:flex;gap:.45rem;justify-content:center;margin-bottom:1.4rem}
+.qd{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.1);transition:background .4s}
+.qd.done{background:var(--a4)}
+#q-text{font-size:1.1rem;font-weight:600;text-align:center;min-height:3.5rem;line-height:1.55;margin-bottom:1.4rem}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.2rem}
+.qb{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:.7rem;padding:.85rem 1rem;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.98rem;font-weight:600;cursor:pointer;transition:all .2s;text-align:center}
+.qb:hover{background:rgba(168,85,247,.14);border-color:var(--a4)}
+.qb.correct{background:rgba(57,255,20,.14);border-color:var(--a3);color:var(--a3)}
+.qb.wrong{background:rgba(255,80,80,.1);border-color:#ff5050;color:#ff7070}
+.qb.reveal-c{background:rgba(57,255,20,.08);border-color:var(--a3);color:var(--a3)}
+#q-result{text-align:center;display:none}
+#q-result h3{font-family:'Orbitron',sans-serif;font-size:1.35rem;margin-bottom:.7rem}
+#q-result p{color:var(--dim);font-size:1.05rem;margin-bottom:1.4rem}
+#q-restart{background:linear-gradient(135deg,var(--a4),var(--a1));border:none;border-radius:999px;padding:.75rem 2rem;color:#fff;font-family:'Rajdhani',sans-serif;font-size:.98rem;font-weight:700;letter-spacing:1px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#q-restart:hover{transform:scale(1.05);box-shadow:0 0 25px rgba(168,85,247,.5)}
+#contact{padding:5rem 1.5rem;text-align:center}
+.contact-in{max-width:560px;margin:0 auto}
+.contact-in p{color:var(--dim);font-size:1rem;line-height:1.75;margin-bottom:2rem}
+.contact-btn{display:inline-block;border:2px solid var(--a1);color:var(--a1);padding:.85rem 2.4rem;border-radius:999px;font-family:'Orbitron',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:2px;text-decoration:none;transition:all .3s}
+.contact-btn:hover{background:var(--a1);color:var(--bg);box-shadow:var(--g1);transform:scale(1.05)}
+footer{text-align:center;padding:2rem;border-top:1px solid rgba(255,255,255,.05);color:var(--dim);font-size:.78rem;letter-spacing:1px;position:relative;z-index:1}
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+@media(max-width:600px){.bambu-card{flex-direction:column}.q-opts{grid-template-columns:1fr}.nav-links{gap:.9rem}.nav-links a{font-size:.7rem}}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<nav>
+  <div class="logo">CODY.PRINT</div>
+  <ul class="nav-links">
+    <li><a href="#farm">Farm</a></li>
+    <li><a href="#printer">P1S</a></li>
+    <li><a href="#featured">Stuff</a></li>
+    <li><a href="#quiz-sec">Quiz</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eye">Maker · Gamer · Builder · Clanker</div>
+  <div class="hero-title">CODY'S<br>PRINT LAB</div>
+  <div class="hero-sub">Running the farm. Designing the future.</div>
+  <div class="hero-badges">
+    <span class="hb hb-c">🖨️ Bambu P1S</span>
+    <span class="hb hb-o">🎮 Roblox</span>
+    <span class="hb hb-g">⛏️ Minecraft</span>
+    <span class="hb hb-p">🤖 Clankers</span>
+    <span class="hb hb-c">😴 Sleeping</span>
+    <span class="hb hb-o">📐 Design</span>
+  </div>
+  <div class="scroll-hint">▼ SCROLL ▼</div>
+</section>
+
+<!-- PRINTER FARM ANIMATED SCENE -->
+<section id="farm" style="position:relative;z-index:1;overflow:hidden;background:linear-gradient(180deg,var(--bg),var(--panel))">
+  <div style="text-align:center;padding:3rem 1.5rem 1rem">
+    <div class="sec-label reveal">Live Operations</div>
+    <div class="sec-title reveal" style="margin-bottom:.5rem">The Print Farm 🏭</div>
+    <p class="reveal" style="color:var(--dim);font-size:.95rem;max-width:500px;margin:0 auto .5rem">Printers running 24/7. Workers designing, packing, and delivering.</p>
+  </div>
+  <canvas id="farmCanvas" style="display:block;width:100%;"></canvas>
+</section>
+
+<!-- BAMBU -->
+<section id="printer" class="sec-pad">
+  <div class="sec-inner">
+    <div class="sec-label reveal">My Machine</div>
+    <div class="sec-title reveal">Bambu Lab P1S 🐼</div>
+    <div class="bambu-card reveal">
+      <div class="bambu-icon">🐼</div>
+      <div class="bambu-info">
+        <h3>Bambu Lab P1S</h3>
+        <p>The beast of the farm. Fully enclosed, blazing fast, multi-color AMS support — this printer runs 24/7 and never complains. Engineering-grade materials, 500mm/s speeds and still pristine layers. Cody's weapon of choice.</p>
+        <div class="specs">
+          <div class="spec"><div class="spec-l">Max Speed</div><div class="spec-v">500 mm/s</div></div>
+          <div class="spec"><div class="spec-l">Build Volume</div><div class="spec-v">256³ mm</div></div>
+          <div class="spec"><div class="spec-l">Enclosure</div><div class="spec-v">Full Active</div></div>
+          <div class="spec"><div class="spec-l">Multi-Color</div><div class="spec-v">AMS Ready</div></div>
+          <div class="spec"><div class="spec-l">Materials</div><div class="spec-v">PLA/PETG/ABS/PA</div></div>
+          <div class="spec"><div class="spec-l">Auto-Cal</div><div class="spec-v">✅ Built-in</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section id="featured" class="sec-pad" style="background:linear-gradient(180deg,transparent,var(--panel) 30%,transparent)">
+  <div class="sec-inner">
+    <div class="sec-label reveal">About Cody</div>
+    <div class="sec-title reveal">Featured Stuff 🔥</div>
+    <div class="feat-grid">
+      <div class="fc c reveal"><div class="fc-emoji">🖨️</div><h3>3D Printing</h3><p>Designing and printing real functional things. From custom enclosures to gaming accessories — if it can be modeled, Cody prints it.</p><span class="fc-tag">Maker</span></div>
+      <div class="fc o reveal"><div class="fc-emoji">🎮</div><h3>Roblox</h3><p>Grinding, building, and exploring. Roblox is a whole universe and Cody lives in it. Always in a server, always leveling up.</p><span class="fc-tag">Gaming</span></div>
+      <div class="fc g reveal"><div class="fc-emoji">⛏️</div><h3>Minecraft</h3><p>Survival builds, mega bases, and redstone contraptions. Minecraft is the other dimension Cody calls home.</p><span class="fc-tag">Gaming</span></div>
+      <div class="fc p reveal"><div class="fc-emoji">🤖</div><h3>Clankers</h3><p>Gears. Motors. Mechanisms. The clank and whirr of mechanical things working together is pure music. Clankers are life.</p><span class="fc-tag">Robotics</span></div>
+      <div class="fc c reveal"><div class="fc-emoji">📐</div><h3>Product Design</h3><p>From idea to model to physical product. Cody designs, iterates, and ships — running a mini business from the print farm.</p><span class="fc-tag">Business</span></div>
+      <div class="fc o reveal"><div class="fc-emoji">😴</div><h3>Sleeping</h3><p>An elite skill. Full recovery between print sessions and gaming marathons. Never underestimate a properly rested maker.</p><span class="fc-tag">Pro Skill</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz-sec" class="sec-pad">
+  <div class="quiz-wrap">
+    <div class="sec-label reveal" style="text-align:center">Test Yourself</div>
+    <div class="sec-title reveal" style="text-align:center;margin-bottom:1.5rem">Cody Trivia 🧠</div>
+    <div class="quiz-box reveal">
+      <div class="quiz-hd"><h2>Do You Know Cody?</h2><p>5 questions. No cheating. Let's go.</p></div>
+      <div class="q-prog" id="q-prog"></div>
+      <div id="q-text"></div>
+      <div class="q-opts" id="q-opts"></div>
+      <div id="q-result">
+        <h3 id="q-res-title"></h3>
+        <p id="q-res-sub"></p>
+        <button id="q-restart" onclick="startQuiz()">🔄 Play Again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-in">
+    <div class="sec-label reveal" style="text-align:center">Get In Touch</div>
+    <div class="sec-title reveal" style="text-align:center">Hit Cody Up 📨</div>
+    <p class="reveal">Got a print request, collab idea, want to talk Bambu, Roblox, Minecraft, or clankers? Slide into the inbox.</p>
+    <a href="mailto:Cody.moon@cccsphilly.org" class="contact-btn reveal">📧 Cody.moon@cccsphilly.org</a>
+  </div>
+</section>
+
+<footer>
+  <p>© Cody · Bambu Lab P1S Owner · Gamer · Clanker Enthusiast · Built from the Print Farm 🖨️</p>
+</footer>
+
+<script>
+/* === CURSOR === */
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{cur2.style.left=e.clientX+'px';cur2.style.top=e.clientY+'px';},90);
+});
+document.querySelectorAll('a,button,.fc,.hb,.qb,.bambu-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='28px';cur.style.height='28px';cur.style.background='rgba(0,229,255,.18)'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='14px';cur.style.height='14px';cur.style.background='transparent'});
+});
+
+/* === SCROLL REVEAL === */
+new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1})
+  .observe?null:null;
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
+
+/* =============================================
+   PRINTER FARM CANVAS SCENE
+   ============================================= */
+const farmCanvas=document.getElementById('farmCanvas');
+const ctx=farmCanvas.getContext('2d');
+let FW,FH=440;
+
+function resizeFarm(){
+  FW=farmCanvas.width=farmCanvas.offsetWidth||window.innerWidth;
+  farmCanvas.height=FH;
+}
+resizeFarm();
+window.addEventListener('resize',()=>{resizeFarm();rebuildScene();});
+
+function rr(ctx,x,y,w,h,r,fill,stroke){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);
+  ctx.closePath();
+  if(fill)ctx.fill();
+  if(stroke)ctx.stroke();
+}
+
+const FLOOR=360;
+
+/* --- PRINTER CLASS --- */
+class Printer{
+  constructor(x){
+    this.x=x;
+    this.pct=Math.random();
+    this.spd=.0006+Math.random()*.001;
+    this.col=Math.random()>.5?'#00e5ff':'#ff6d00';
+    this.gx=Math.random();
+    this.gdir=Math.random()>.5?1:-1;
+    this.gspd=.3+Math.random()*.5;
+    this.blink=Math.random()*6;
+    this.s=.78+Math.random()*.3;
+  }
+  update(dt){
+    this.pct+=this.spd*dt;
+    if(this.pct>=1){this.pct=0;}
+    this.gx+=this.gdir*this.gspd*dt*.001;
+    if(this.gx>1){this.gdir=-1;}else if(this.gx<0){this.gdir=1;}
+    this.blink+=dt*.003;
+  }
+  draw(){
+    const s=this.s,x=this.x,fy=FLOOR;
+    const bw=76*s,bh=88*s;
+    const bx=x-bw/2,by=fy-bh;
+
+    // shadow
+    ctx.save();ctx.globalAlpha=.18;
+    ctx.fillStyle='#000';
+    ctx.beginPath();ctx.ellipse(x,fy,bw*.5,5,0,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+
+    // body
+    ctx.fillStyle='#131f30';
+    ctx.strokeStyle=this.pct>.98?'#39ff14':'#00e5ff';
+    ctx.lineWidth=1.5;
+    rr(ctx,bx,by,bw,bh,6,true,true);
+
+    // window glass
+    ctx.fillStyle='rgba(0,229,255,.1)';
+    ctx.strokeStyle='rgba(0,229,255,.22)';
+    ctx.lineWidth=1;
+    rr(ctx,bx+5,by+5,bw-10,bh-28,4,true,true);
+
+    // gantry rail
+    const gntY=by+9;
+    ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(bx+7,gntY);ctx.lineTo(bx+bw-7,gntY);ctx.stroke();
+
+    // nozzle
+    const nozzX=bx+7+(bw-14)*this.gx;
+    ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(nozzX,gntY);ctx.lineTo(nozzX,gntY+6);ctx.stroke();
+    // nozzle dot glow
+    ctx.fillStyle=this.col;ctx.globalAlpha=.8;
+    ctx.beginPath();ctx.arc(nozzX,gntY+7,2,0,Math.PI*2);ctx.fill();
+    ctx.globalAlpha=1;
+
+    // printed object
+    if(this.pct>.04){
+      const maxH=(bh-28)*.68;
+      const oh=maxH*this.pct;
+      const ow=26*s;
+      const ox=x-ow/2,oy=fy-12-oh;
+      ctx.fillStyle=this.col;ctx.globalAlpha=.85;
+      rr(ctx,ox,oy,ow,oh,2,true,false);
+      ctx.globalAlpha=1;
+      // layer lines
+      const layers=Math.floor(this.pct*20);
+      ctx.strokeStyle='rgba(0,0,0,.2)';ctx.lineWidth=.8;
+      for(let i=1;i<layers;i++){
+        const ly=oy+i*(oh/Math.max(layers,1));
+        ctx.beginPath();ctx.moveTo(ox,ly);ctx.lineTo(ox+ow,ly);ctx.stroke();
+      }
+      // filament thread
+      ctx.strokeStyle=this.col;ctx.lineWidth=1.5;ctx.globalAlpha=.45;
+      ctx.beginPath();ctx.moveTo(nozzX,gntY+7);ctx.lineTo(x,oy);ctx.stroke();
+      ctx.globalAlpha=1;
+    }
+
+    // bottom panel
+    ctx.fillStyle='#0b1520';
+    ctx.fillRect(bx,fy-25,bw,25);
+    // status led
+    const ledOn=Math.sin(this.blink)>.0;
+    ctx.fillStyle=ledOn?'#39ff14':'#081a08';
+    ctx.beginPath();ctx.arc(bx+12,fy-12,3.5,0,Math.PI*2);ctx.fill();
+    // progress bar bg
+    ctx.fillStyle='#0a1520';
+    rr(ctx,bx+20,fy-17,bw-27,5,2.5,true,false);
+    // progress bar fill
+    ctx.fillStyle=this.col;
+    rr(ctx,bx+20,fy-17,(bw-27)*this.pct,5,2.5,true,false);
+  }
+}
+
+/* --- BOLD STICK FIGURE --- */
+// Role: 0=worker(hardhat), 1=designer(tablet), 2=business(briefcase), 3=delivery(box)
+class Fig{
+  constructor(init){
+    this.reset(init);
+  }
+  reset(init){
+    this.dir=Math.random()>.5?1:-1;
+    this.x=this.dir>0?-70:FW+70;
+    if(init)this.x=Math.random()*FW;
+    this.spd=(1.0+Math.random()*.9)*this.dir;
+    this.wc=Math.random()*Math.PI*2;
+    this.ws=.038+Math.random()*.025;
+    this.sc=.68+Math.random()*.45;
+    this.role=Math.floor(Math.random()*4);
+    this.acc=['#00e5ff','#ff6d00','#39ff14','#a855f7'][this.role];
+    // depth: figures further back are smaller
+    this.fy=FLOOR-2+Math.random()*20;
+    // make far figures smaller
+    if(this.fy>FLOOR+10)this.sc*=.75;
+  }
+  update(){
+    this.x+=this.spd;
+    this.wc+=this.ws;
+    if(this.x>FW+80||this.x<-80)this.reset(false);
+  }
+  draw(){
+    const s=this.sc,x=this.x,y=this.fy;
+    const w=this.wc;
+    const leg=Math.sin(w)*13*s;
+    const arm=Math.sin(w)*10*s;
+    const bob=Math.abs(Math.sin(w))*2*s;
+
+    ctx.save();
+    ctx.lineCap='round';ctx.lineJoin='round';
+
+    // shadow
+    ctx.globalAlpha=.12;ctx.fillStyle='#000';
+    ctx.beginPath();ctx.ellipse(x,y+1,11*s,3.5*s,0,0,Math.PI*2);ctx.fill();
+    ctx.globalAlpha=1;
+
+    ctx.strokeStyle='#ffffff';
+
+    // TORSO — thick
+    ctx.lineWidth=5.5*s;
+    ctx.beginPath();ctx.moveTo(x,y-38*s+bob);ctx.lineTo(x,y-18*s+bob);ctx.stroke();
+
+    // LEFT LEG
+    ctx.lineWidth=5*s;
+    ctx.beginPath();ctx.moveTo(x,y-18*s+bob);ctx.lineTo(x-6*s+leg,y-8*s+bob);ctx.lineTo(x-8*s+leg,y+bob);ctx.stroke();
+    // RIGHT LEG
+    ctx.beginPath();ctx.moveTo(x,y-18*s+bob);ctx.lineTo(x+6*s-leg,y-8*s+bob);ctx.lineTo(x+8*s-leg,y+bob);ctx.stroke();
+
+    // LEFT ARM
+    ctx.lineWidth=4.5*s;
+    ctx.beginPath();ctx.moveTo(x,y-34*s+bob);ctx.lineTo(x-13*s-arm,y-26*s+bob);ctx.stroke();
+    // RIGHT ARM
+    ctx.beginPath();ctx.moveTo(x,y-34*s+bob);ctx.lineTo(x+13*s+arm,y-26*s+bob);ctx.stroke();
+
+    // HEAD — big bold circle
+    ctx.fillStyle='#ffffff';
+    ctx.strokeStyle=this.acc;
+    ctx.lineWidth=3.5*s;
+    ctx.beginPath();ctx.arc(x,y-47*s+bob,9.5*s,0,Math.PI*2);ctx.fill();ctx.stroke();
+
+    // ROLE ACCESSORY
+    if(this.role===0){
+      // Hard hat
+      ctx.fillStyle=this.acc;
+      ctx.beginPath();
+      ctx.ellipse(x,y-53.5*s+bob,10*s,3.8*s,0,Math.PI,0);
+      ctx.fill();
+      ctx.fillRect(x-12*s,y-54*s+bob,24*s,3*s);
+    }else if(this.role===1){
+      // Tablet in hand
+      const tx=x+13*s+arm,ty=y-26*s+bob;
+      ctx.strokeStyle=this.acc;ctx.lineWidth=2*s;
+      ctx.strokeRect(tx-1*s,ty-7*s,8*s,10*s);
+      ctx.fillStyle=this.acc;ctx.globalAlpha=.25;
+      ctx.fillRect(tx-1*s,ty-7*s,8*s,10*s);
+      ctx.globalAlpha=1;
+    }else if(this.role===2){
+      // Briefcase
+      const bx2=x+13*s+arm,by2=y-26*s+bob;
+      ctx.strokeStyle=this.acc;ctx.lineWidth=2*s;
+      ctx.strokeRect(bx2-4*s,by2-4*s,9*s,8*s);
+      ctx.beginPath();ctx.moveTo(bx2-1*s,by2-4*s);ctx.lineTo(bx2-1*s,by2-7*s);ctx.lineTo(bx2+3*s,by2-7*s);ctx.lineTo(bx2+3*s,by2-4*s);ctx.stroke();
+    }else{
+      // Delivery box on shoulder
+      const bx3=x+10*s,by3=y-38*s+bob;
+      ctx.fillStyle=this.acc;ctx.globalAlpha=.65;
+      ctx.fillRect(bx3-5*s,by3-9*s,13*s,11*s);
+      ctx.globalAlpha=1;
+      ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1*s;
+      ctx.strokeRect(bx3-5*s,by3-9*s,13*s,11*s);
+    }
+
+    ctx.restore();
+  }
+}
+
+/* --- DESK/DESIGN STATION --- */
+class Desk{
+  constructor(x,y){
+    this.x=x;this.y=y;this.t=0;
+  }
+  update(dt){this.t+=dt*.002;}
+  draw(){
+    const x=this.x,y=this.y;
+    // desk surface
+    ctx.fillStyle='#162030';ctx.strokeStyle='rgba(0,229,255,.18)';ctx.lineWidth=1.5;
+    rr(ctx,x-55,y-8,110,18,4,true,true);
+    // monitor
+    ctx.fillStyle='#0a1a2e';ctx.strokeStyle='rgba(0,229,255,.35)';ctx.lineWidth=1.5;
+    rr(ctx,x-30,y-62,60,48,5,true,true);
+    ctx.fillStyle='#061525';
+    rr(ctx,x-26,y-58,52,39,3,true,false);
+    // animated cad lines
+    for(let i=0;i<4;i++){
+      const off=Math.sin(this.t+i*1.1)*6;
+      ctx.strokeStyle=`rgba(0,229,255,${.4+i*.1})`;ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(x-20,y-44+i*8+off);ctx.lineTo(x+20,y-44+i*8-off);ctx.stroke();
+    }
+    // cursor blink on screen
+    if(Math.sin(this.t*2)>.2){
+      ctx.fillStyle='#00e5ff';
+      ctx.fillRect(x+10+Math.sin(this.t)*8,y-46,6,8);
+    }
+    // monitor stand
+    ctx.strokeStyle='rgba(0,229,255,.25)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(x,y-14);ctx.lineTo(x,y-9);ctx.stroke();
+
+    // seated designer figure
+    const s=.75,bob=Math.sin(this.t)*.8;
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.strokeStyle='#ffffff';
+    // torso
+    ctx.lineWidth=5*s;
+    ctx.beginPath();ctx.moveTo(x,y-34*s+bob);ctx.lineTo(x,y-16*s+bob);ctx.stroke();
+    // legs (seated — horizontal)
+    ctx.lineWidth=4.5*s;
+    ctx.beginPath();ctx.moveTo(x,y-16*s+bob);ctx.lineTo(x-14*s,y-10*s+bob);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y-16*s+bob);ctx.lineTo(x+14*s,y-10*s+bob);ctx.stroke();
+    // arms reaching to keyboard
+    ctx.lineWidth=4*s;
+    ctx.beginPath();ctx.moveTo(x,y-28*s+bob);ctx.lineTo(x-16*s,y-22*s+bob);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y-28*s+bob);ctx.lineTo(x+16*s,y-22*s+bob);ctx.stroke();
+    // head
+    ctx.fillStyle='#fff';ctx.strokeStyle='#00e5ff';ctx.lineWidth=3.5*s;
+    ctx.beginPath();ctx.arc(x,y-43*s+bob,9*s,0,Math.PI*2);ctx.fill();ctx.stroke();
+    // glasses (designer look)
+    ctx.strokeStyle='#00e5ff';ctx.lineWidth=1.5*s;
+    ctx.beginPath();ctx.arc(x-5*s,y-44*s+bob,3*s,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.arc(x+5*s,y-44*s+bob,3*s,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-2*s,y-44*s+bob);ctx.lineTo(x+2*s,y-44*s+bob);ctx.stroke();
+    ctx.restore();
+  }
+}
+
+let printers=[],figs=[],desks=[];
+function rebuildScene(){
+  printers=[];figs=[];desks=[];
+  const n=Math.min(5,Math.floor(FW/150));
+  const sp=FW/(n+1);
+  for(let i=0;i<n;i++) printers.push(new Printer(sp*(i+1)));
+  for(let i=0;i<6;i++) figs.push(new Fig(true));
+  desks.push(new Desk(FW*.83,FLOOR));
+}
+rebuildScene();
+
+let lastT=0;
+function loop(t){
+  const dt=Math.min(t-lastT,50);lastT=t;
+  ctx.clearRect(0,0,FW,FH);
+
+  // BG gradient
+  const g=ctx.createLinearGradient(0,0,0,FH);
+  g.addColorStop(0,'#07090d');g.addColorStop(1,'#0e1520');
+  ctx.fillStyle=g;ctx.fillRect(0,0,FW,FH);
+
+  // Grid
+  ctx.strokeStyle='rgba(0,229,255,.04)';ctx.lineWidth=1;
+  for(let y=0;y<FLOOR;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(FW,y);ctx.stroke();}
+  // perspective lines
+  for(let i=0;i<=14;i++){
+    const x=i*(FW/14);
+    ctx.beginPath();ctx.moveTo(x,FLOOR);ctx.lineTo(FW/2,FLOOR-260);ctx.stroke();
+  }
+
+  // Floor
+  ctx.fillStyle='#0b1823';ctx.fillRect(0,FLOOR,FW,FH-FLOOR);
+  ctx.strokeStyle='rgba(0,229,255,.18)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,FLOOR);ctx.lineTo(FW,FLOOR);ctx.stroke();
+  // floor reflections
+  ctx.strokeStyle='rgba(0,229,255,.04)';ctx.lineWidth=1;
+  for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(0,FLOOR+i*18+12);ctx.lineTo(FW,FLOOR+i*18+12);ctx.stroke();}
+
+  // Update & draw printers
+  printers.forEach(p=>{p.update(dt);p.draw();});
+
+  // Desk
+  desks.forEach(d=>{d.update(dt);d.draw();});
+
+  // Sort & draw figures by scale (depth)
+  figs.forEach(f=>f.update());
+  figs.sort((a,b)=>a.sc-b.sc);
+  figs.forEach(f=>f.draw());
+
+  // Floating filament particles
+  const now=t*.001;
+  for(let i=0;i<10;i++){
+    const px=((i*FW/10+now*18*(i%2?1:-1))%FW+FW)%FW;
+    const py=FLOOR-50-i*22+Math.sin(now*1.3+i)*12;
+    ctx.fillStyle=i%2?'rgba(255,109,0,.28)':'rgba(0,229,255,.22)';
+    ctx.beginPath();ctx.arc(px,py,1.8,0,Math.PI*2);ctx.fill();
+  }
+
+  // Labels under printers
+  ctx.textAlign='center';
+  printers.forEach((p,i)=>{
+    ctx.font=`bold 10px Rajdhani,sans-serif`;
+    ctx.fillStyle='rgba(0,229,255,.45)';
+    ctx.fillText(`P1S #${i+1}`,p.x,FLOOR+16);
+    ctx.font=`9px Rajdhani,sans-serif`;
+    ctx.fillStyle='rgba(255,255,255,.25)';
+    ctx.fillText(Math.round(p.pct*100)+'%',p.x,FLOOR+27);
+  });
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ========= QUIZ ========= */
+const Qs=[
+  {q:"What 3D printer does Cody own?",opts:["Prusa MK4","Creality K1","Bambu Lab P1S","Anker M5C"],ans:2},
+  {q:"Which game is Cody always grinding?",opts:["Fortnite","Roblox","Apex Legends","Valorant"],ans:1},
+  {q:"What is Cody's secret superpower?",opts:["Cooking","Speed Running","Sleeping","Drawing"],ans:2},
+  {q:"What does Cody call his mechanical obsessions?",opts:["Bots","Droids","Clankers","Rigs"],ans:2},
+  {q:"What's special about the Bambu P1S?",opts:["Resin tank","Laser engraver","Full enclosure + AMS","Delta arms"],ans:2}
+];
+let qIdx=0,score=0,answered=false;
+
+function buildProg(){
+  const p=document.getElementById('q-prog');p.innerHTML='';
+  Qs.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='qd'+(i<qIdx?' done':'');
+    p.appendChild(d);
+  });
+}
+function loadQ(){
+  answered=false;
+  document.getElementById('q-result').style.display='none';
+  document.getElementById('q-text').style.display='block';
+  document.getElementById('q-opts').style.display='grid';
+  const q=Qs[qIdx];
+  document.getElementById('q-text').textContent=`Q${qIdx+1}: ${q.q}`;
+  const opts=document.getElementById('q-opts');opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='qb';b.textContent=o;
+    b.onclick=()=>pick(i,b);opts.appendChild(b);
+  });
+  buildProg();
+}
+function pick(i,btn){
+  if(answered)return;answered=true;
+  const q=Qs[qIdx];
+  document.querySelectorAll('.qb').forEach((b,idx)=>{
+    if(idx===q.ans)b.classList.add(i===q.ans?'correct':'reveal-c');
+    else if(idx===i&&i!==q.ans)b.classList.add('wrong');
+    b.style.pointerEvents='none';
+  });
+  if(i===q.ans)score++;
+  setTimeout(()=>{qIdx++;qIdx<Qs.length?loadQ():showRes();},1100);
+}
+function showRes(){
+  document.getElementById('q-text').style.display='none';
+  document.getElementById('q-opts').style.display='none';
+  document.getElementById('q-result').style.display='block';
+  const t=['Gotta explore more! 😅','Getting warmer! 🙂','Solid Cody knowledge 👍','Almost an expert! 🔥','YOU ARE CODY! 🖨️👑'];
+  const s=['Keep scrolling and learn!','More sessions needed!','Not bad, respect.','You really know your stuff.','Perfect. Absolute legend. 💯'];
+  document.getElementById('q-res-title').textContent=`${score}/5 — ${t[score]}`;
+  document.getElementById('q-res-sub').textContent=s[score];
+  buildProg();
+}
+function startQuiz(){
+  qIdx=0;score=0;
+  document.getElementById('q-result').style.display='none';
+  loadQ();
+}
+startQuiz();
+</script>
+</body>
+</html>
